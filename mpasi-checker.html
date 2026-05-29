@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BabyNutri — Pantau BB & MPASI Bayi</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --peach: #FFBB94;
+    --peach-light: #FFE0CC;
+    --peach-dark: #F4845F;
+    --teal: #4DADA0;
+    --teal-light: #A8D8D3;
+    --teal-dark: #2E8B84;
+    --beige: #FFF8F2;
+    --beige-dark: #F5ECE3;
+    --red: #E05555;
+    --yellow: #F5B833;
+    --green: #4CAF7D;
+    --text-dark: #3A2E2A;
+    --text-mid: #6B5B52;
+    --text-light: #A0897E;
+    --white: #FFFFFF;
+    --shadow: 0 8px 32px rgba(58,46,42,0.10);
+    --shadow-sm: 0 2px 12px rgba(58,46,42,0.08);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--beige);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--peach-dark) 0%, var(--peach) 60%, var(--teal-light) 100%);
+    padding: 28px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    top: -60px; right: -40px;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.10);
+    border-radius: 50%;
+    bottom: -30px; left: 20px;
+  }
+  .logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: relative; z-index: 1;
+  }
+  .logo span { color: var(--beige); }
+  .tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.88);
+    margin-top: 4px;
+    position: relative; z-index: 1;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .wave {
+    display: block;
+    width: 100%;
+    height: 40px;
+    background: var(--beige);
+    clip-path: ellipse(55% 100% at 50% 100%);
+    margin-top: -4px;
+  }
+
+  /* ── MAIN CONTAINER ── */
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 32px; height: 32px;
+    background: var(--peach-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 16px; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-mid);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  input[type="text"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid var(--beige-dark);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    background: var(--beige);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px rgba(77,173,160,0.12);
+    background: var(--white);
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* ── BUTTON ── */
+  .btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(77,173,160,0.35);
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(77,173,160,0.40); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ── RESULT SECTION ── */
+  #result { display: none; }
+
+  /* ── Z-SCORE GAUGE ── */
+  .gauge-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0 4px;
+  }
+  .gauge-label-top {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .gauge-svg-wrap { position: relative; width: 240px; height: 130px; }
+  .gauge-svg-wrap svg { width: 100%; height: 100%; }
+  .gauge-center-text {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .gauge-score {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .gauge-status {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* ── STATUS BADGE ── */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 14px auto 0;
+  }
+  .badge-red { background: #FDEAEA; color: var(--red); }
+  .badge-yellow { background: #FEF6E4; color: #C48A00; }
+  .badge-green { background: #EAF7EF; color: #2E7D51; }
+
+  .alert-box {
+    background: #FDEAEA;
+    border-left: 4px solid var(--red);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #C0392B;
+    line-height: 1.5;
+  }
+  .alert-box strong { display: block; margin-bottom: 4px; font-size: 14px; }
+
+  /* ── INFO CHIPS ── */
+  .info-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip {
+    background: var(--beige-dark);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-mid);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .chip.teal { background: var(--teal-light); color: var(--teal-dark); }
+
+  /* ── MPASI TIMELINE ── */
+  .mpasi-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .meal-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--beige);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    border-left: 4px solid var(--peach);
+  }
+  .meal-item.snack { border-left-color: var(--teal-light); }
+  .meal-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--peach-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .meal-item.snack .meal-icon { background: var(--teal-light); }
+  .meal-info { flex: 1; }
+  .meal-time {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+  .meal-desc {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    margin-top: 2px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .meal-badge {
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--peach);
+    color: var(--peach-dark);
+    padding: 3px 8px;
+    border-radius: 50px;
+    flex-shrink: 0;
+  }
+  .meal-item.snack .meal-badge { background: var(--teal-light); color: var(--teal-dark); }
+
+  /* ── TEXTURE CARD ── */
+  .texture-card {
+    background: linear-gradient(135deg, var(--teal-light) 0%, rgba(168,216,211,0.3) 100%);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-top: 4px;
+  }
+  .texture-card .label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--teal-dark);
+    margin-bottom: 6px;
+  }
+  .texture-card .value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+  .texture-card .desc {
+    font-size: 13px;
+    color: var(--teal-dark);
+    margin-top: 4px;
+    font-weight: 500;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+
+  /* ── TIPS ── */
+  .tips-list { list-style: none; margin-top: 4px; }
+  .tips-list li {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--beige-dark);
+    display: flex;
+    gap: 8px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .tips-list li:last-child { border-bottom: none; }
+  .tips-list li::before {
+    content: '✦';
+    color: var(--peach-dark);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── RESET BUTTON ── */
+  .btn-reset {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 2px solid var(--peach);
+    color: var(--peach-dark);
+    border-radius: var(--radius-sm);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .btn-reset:hover { background: var(--peach-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 20px 16px 32px;
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  footer strong { color: var(--text-mid); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeUp 0.45s ease both; }
+  .delay-1 { animation-delay: 0.08s; }
+  .delay-2 { animation-delay: 0.16s; }
+  .delay-3 { animation-delay: 0.24s; }
+  .delay-4 { animation-delay: 0.32s; }
+
+  /* progress bar for gauge needle */
+  @keyframes needleIn {
+    from { stroke-dashoffset: 377; }
+    to   { }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Baby<span>Nutri</span> 🍼</div>
+  <div class="tagline">Pantau Berat Badan & Jadwal MPASI si Kecil</div>
+</header>
+<div class="wave"></div>
+
+<div class="container">
+
+  <!-- INPUT CARD -->
+  <div class="card animate-in" id="inputCard">
+    <div class="card-title">
+      <div class="icon">📋</div>
+      Data si Kecil
+    </div>
+
+    <div class="form-group">
+      <label>Nama Bayi</label>
+      <input type="text" id="namaInput" placeholder="Contoh: Bintang" />
+    </div>
+
+    <div class="row-2">
+      <div class="form-group">
+        <label>Jenis Kelamin</label>
+        <select id="jenisInput">
+          <option value="">Pilih...</option>
+          <option value="L">Laki-laki</option>
+          <option value="P">Perempuan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Usia (bulan)</label>
+        <input type="number" id="usiaInput" placeholder="6 – 23" min="6" max="23" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Berat Badan (kg)</label>
+      <input type="number" id="bbInput" placeholder="Contoh: 7.5" step="0.1" min="3" max="20" />
+    </div>
+
+    <div id="errMsg" style="color:var(--red);font-size:13px;font-weight:700;margin-bottom:12px;display:none;"></div>
+
+    <button class="btn-primary" onclick="hitung()">🔍 Cek Status Gizi & MPASI</button>
+  </div>
+
+  <!-- RESULT SECTION -->
+  <div id="result">
+
+    <!-- GAUGE CARD -->
+    <div class="card animate-in delay-1" id="gaugeCard">
+      <div class="card-title">
+        <div class="icon">⚖️</div>
+        Status Berat Badan
+      </div>
+      <div class="gauge-wrapper">
+        <div class="gauge-label-top">Z-Score BB/U</div>
+        <div class="gauge-svg-wrap">
+          <svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background arcs -->
+            <!-- Red zone: -4 to -3 -->
+            <path id="arcRed" d="" fill="none" stroke="#F5C6C6" stroke-width="22" stroke-linecap="butt"/>
+            <!-- Yellow zone: -3 to -2 -->
+            <path id="arcYellow" d="" fill="none" stroke="#FDECC3" stroke-width="22" stroke-linecap="butt"/>
+            <!-- Green zone: -2 to +3 -->
+            <path id="arcGreen" d="" fill="none" stroke="#C8EDD8" stroke-width="22" stroke-linecap="butt"/>
+            <!-- Active arcs -->
+            <path id="arcRedActive" d="" fill="none" stroke="#E05555" stroke-width="22" stroke-linecap="butt" opacity="0"/>
+            <path id="arcYellowActive" d="" fill="none" stroke="#F5B833" stroke-width="22" stroke-linecap="butt" opacity="0"/>
+            <path id="arcGreenActive" d="" fill="none" stroke="#4CAF7D" stroke-width="22" stroke-linecap="butt" opacity="0"/>
+            <!-- Needle -->
+            <line id="needle" x1="120" y1="115" x2="120" y2="115" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round" style="transform-origin:120px 115px; transition: transform 1.0s cubic-bezier(.34,1.56,.64,1)"/>
+            <circle cx="120" cy="115" r="6" fill="#3A2E2A"/>
+          </svg>
+          <div class="gauge-center-text">
+            <div class="gauge-score" id="gaugeScore">–</div>
+            <div class="gauge-status" id="gaugeStatus"></div>
+          </div>
+        </div>
+        <div id="statusBadge"></div>
+      </div>
+      <div id="alertBox"></div>
+      <div class="info-chips" id="infoChips"></div>
+    </div>
+
+    <!-- TEXTURE CARD -->
+    <div class="card animate-in delay-2" id="textureCard">
+      <div class="card-title">
+        <div class="icon">🥣</div>
+        Tekstur & Frekuensi MPASI
+      </div>
+      <div class="texture-card" id="textureInfo"></div>
+    </div>
+
+    <!-- TIMELINE CARD -->
+    <div class="card animate-in delay-3" id="timelineCard">
+      <div class="card-title">
+        <div class="icon">⏰</div>
+        Jadwal Makan Harian
+      </div>
+      <div class="mpasi-grid" id="timelineGrid"></div>
+    </div>
+
+    <!-- TIPS CARD -->
+    <div class="card animate-in delay-4" id="tipsCard">
+      <div class="card-title">
+        <div class="icon">💡</div>
+        Tips untuk Bunda
+      </div>
+      <ul class="tips-list" id="tipsList"></ul>
+    </div>
+
+    <button class="btn-reset" onclick="reset()">← Cek Ulang Data Bayi</button>
+  </div>
+
+</div>
+
+<footer>
+  <strong>BabyNutri</strong> menggunakan standar Z-Score BB/U WHO & panduan MPASI IDAI.<br>
+  Aplikasi ini bersifat edukatif. Selalu konsultasikan kondisi si kecil ke dokter anak atau bidan.
+</footer>
+
+<script>
+// ─── WHO BB/U Median & SD (simplified LMS approach) ───────────────────────
+// Data: [usia_bulan, median_L, median_P, SD_L, SD_P]
+// Source: WHO Child Growth Standards (simplified for 6-23 months)
+const whoData = {
+  // [median_laki, sd_laki, median_perempuan, sd_perempuan]
+   6: [7.9, 0.88, 7.3, 0.85],
+   7: [8.3, 0.92, 7.7, 0.89],
+   8: [8.6, 0.95, 8.0, 0.92],
+   9: [8.9, 0.97, 8.3, 0.95],
+  10: [9.2, 0.99, 8.6, 0.97],
+  11: [9.4, 1.01, 8.9, 0.99],
+  12: [9.6, 1.03, 9.1, 1.01],
+  13: [9.9, 1.05, 9.3, 1.03],
+  14:[10.1, 1.07, 9.6, 1.05],
+  15:[10.3, 1.09, 9.8, 1.07],
+  16:[10.5, 1.10,10.0, 1.09],
+  17:[10.7, 1.12,10.2, 1.11],
+  18:[10.9, 1.14,10.4, 1.12],
+  19:[11.1, 1.15,10.6, 1.14],
+  20:[11.3, 1.17,10.8, 1.16],
+  21:[11.5, 1.18,11.0, 1.17],
+  22:[11.6, 1.20,11.2, 1.19],
+  23:[11.8, 1.21,11.3, 1.20],
+};
+
+function calcZScore(bb, usia, jenis) {
+  const d = whoData[usia];
+  if (!d) return null;
+  const median = jenis === 'L' ? d[0] : d[2];
+  const sd     = jenis === 'L' ? d[1] : d[3];
+  return (bb - median) / sd;
+}
+
+// ─── GAUGE HELPERS ─────────────────────────────────────────────────────────
+function polarToXY(cx, cy, r, angleDeg) {
+  const rad = (angleDeg - 90) * Math.PI / 180;
+  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+}
+
+function arcPath(cx, cy, r, startDeg, endDeg) {
+  const s = polarToXY(cx, cy, r, startDeg);
+  const e = polarToXY(cx, cy, r, endDeg);
+  const large = (endDeg - startDeg) > 180 ? 1 : 0;
+  return `M ${s.x} ${s.y} A ${r} ${r} 0 ${large} 1 ${e.x} ${e.y}`;
+}
+
+// Gauge: -4 SD → 180° (left), +3 SD → 0° (right)
+// Total span = 7 SD → 180°
+function zToDeg(z) {
+  const clamped = Math.max(-4, Math.min(3, z));
+  // map -4..+3 → 180°..0°
+  return 180 - ((clamped + 4) / 7) * 180;
+}
+
+function drawGauge(zScore) {
+  const cx = 120, cy = 115, r = 85;
+  // Background arcs
+  document.getElementById('arcRed').setAttribute('d', arcPath(cx,cy,r, zToDeg(-4), zToDeg(-3)));
+  document.getElementById('arcYellow').setAttribute('d', arcPath(cx,cy,r, zToDeg(-3), zToDeg(-2)));
+  document.getElementById('arcGreen').setAttribute('d', arcPath(cx,cy,r, zToDeg(-2), zToDeg(3)));
+
+  // Active arc based on zone
+  if (zScore < -3) {
+    const el = document.getElementById('arcRedActive');
+    el.setAttribute('d', arcPath(cx,cy,r, zToDeg(-4), zToDeg(Math.min(zScore,-3))));
+    el.style.opacity = 1;
+    const el2 = document.getElementById('arcRed');
+    el2.setAttribute('stroke', '#F5C6C6');
+  } else if (zScore < -2) {
+    document.getElementById('arcRedActive').setAttribute('d', arcPath(cx,cy,r, zToDeg(-4), zToDeg(-3)));
+    document.getElementById('arcRedActive').style.opacity = 1;
+    document.getElementById('arcYellowActive').setAttribute('d', arcPath(cx,cy,r, zToDeg(-3), zToDeg(zScore)));
+    document.getElementById('arcYellowActive').style.opacity = 1;
+  } else {
+    document.getElementById('arcRedActive').setAttribute('d', arcPath(cx,cy,r, zToDeg(-4), zToDeg(-3)));
+    document.getElementById('arcRedActive').style.opacity = 1;
+    document.getElementById('arcYellowActive').setAttribute('d', arcPath(cx,cy,r, zToDeg(-3), zToDeg(-2)));
+    document.getElementById('arcYellowActive').style.opacity = 1;
+    document.getElementById('arcGreenActive').setAttribute('d', arcPath(cx,cy,r, zToDeg(-2), zToDeg(Math.min(zScore,3))));
+    document.getElementById('arcGreenActive').style.opacity = 1;
+  }
+
+  // Needle
+  const needle = document.getElementById('needle');
+  const needleDeg = zToDeg(zScore);
+  const tip = polarToXY(cx, cy, r - 10, needleDeg);
+  needle.setAttribute('x1', cx);
+  needle.setAttribute('y1', cy);
+  needle.setAttribute('x2', tip.x);
+  needle.setAttribute('y2', tip.y);
+  // Animate via CSS rotation trick
+  setTimeout(() => {
+    needle.style.transform = `rotate(0deg)`;
+  }, 50);
+}
+
+// ─── MPASI DATA ───────────────────────────────────────────────────────────
+function getMpasiData(usia, status) {
+  let group, texture, freqMain, freqSnack, textureDesc, schedule;
+
+  if (usia >= 6 && usia <= 8) {
+    group = '6–8 bulan';
+    texture = 'Lumat / Saring';
+    textureDesc = 'Makanan harus dihaluskan hingga lembut seperti bubur saring, puree buah, atau sayur yang diblender. Tidak ada potongan atau biji yang keras.';
+    freqMain = '2–3 kali makan besar';
+    freqSnack = '1–2 kali selingan';
+    schedule = [
+      { time:'07.00', type:'main', icon:'🍼', label:'Makan Pagi', desc:'Bubur saring + ASI/susu formula' },
+      { time:'10.00', type:'snack', icon:'🍌', label:'Selingan', desc:'Puree buah (pisang/pepaya) atau jus tanpa gula' },
+      { time:'12.00', type:'main', icon:'🥣', label:'Makan Siang', desc:'Bubur saring sayur + lauk halus (tahu/ayam lumat)' },
+      { time:'16.00', type:'snack', icon:'🍠', label:'Selingan', desc:'Puree ubi/kentang atau biskuit bayi' },
+      { time:'18.00', type:'main', icon:'🍲', label:'Makan Malam', desc:'Bubur tim atau bubur beras dengan kaldu' },
+    ];
+  } else if (usia >= 9 && usia <= 11) {
+    group = '9–11 bulan';
+    texture = 'Cincang Halus / Finger Food';
+    textureDesc = 'Makanan boleh lebih bertekstur, dicincang halus atau dipotong kecil. Bayi mulai bisa memegang potongan makanan lunak (finger food) seperti pisang, tahu, atau wortel kukus.';
+    freqMain = '3–4 kali makan besar';
+    freqSnack = '1–2 kali selingan';
+    schedule = [
+      { time:'07.00', type:'main', icon:'🥚', label:'Makan Pagi', desc:'Bubur tim dengan telur orak-arik + sayur cincang' },
+      { time:'10.00', type:'snack', icon:'🍌', label:'Selingan', desc:'Potongan buah lunak atau biskuit bayi' },
+      { time:'12.00', type:'main', icon:'🍗', label:'Makan Siang', desc:'Nasi lembek + lauk protein (ayam/ikan cincang) + sayur' },
+      { time:'15.00', type:'snack', icon:'🧆', label:'Selingan', desc:'Finger food: potongan tahu, pisang, atau wortel kukus' },
+      { time:'18.00', type:'main', icon:'🥘', label:'Makan Malam', desc:'Nasi lembek + sup sayur + lauk halus' },
+    ];
+  } else {
+    group = '12–23 bulan';
+    texture = 'Makanan Keluarga';
+    textureDesc = 'Bayi dapat mulai makan makanan yang sama dengan keluarga, dengan porsi yang sesuai. Pastikan tidak terlalu keras, tidak terlalu pedas/asin, dan dipotong cukup kecil.';
+    freqMain = '3–4 kali makan besar';
+    freqSnack = '1–2 kali selingan';
+    schedule = [
+      { time:'07.00', type:'main', icon:'🍳', label:'Makan Pagi', desc:'Nasi + lauk protein + sayur (seperti menu keluarga)' },
+      { time:'10.00', type:'snack', icon:'🍎', label:'Selingan', desc:'Buah potong, cracker, atau susu/yogurt' },
+      { time:'12.00', type:'main', icon:'🍱', label:'Makan Siang', desc:'Nasi + lauk (ayam/ikan/telur) + sayur matang' },
+      { time:'15.30', type:'snack', icon:'🥞', label:'Selingan', desc:'Roti gandum, puding susu, atau buah segar' },
+      { time:'18.30', type:'main', icon:'🍲', label:'Makan Malam', desc:'Nasi + sup atau sayur tumis + lauk variatif' },
+    ];
+  }
+
+  return { group, texture, textureDesc, freqMain, freqSnack, schedule };
+}
+
+// ─── TIPS ─────────────────────────────────────────────────────────────────
+function getTips(zScore, usia) {
+  const tips = [
+    'Selalu tawarkan ASI atau susu formula di antara waktu makan, terutama untuk bayi di bawah 12 bulan.',
+    'Perkenalkan satu jenis makanan baru setiap 3 hari untuk mendeteksi kemungkinan alergi.',
+    'Jangan tambahkan garam, gula, atau penyedap rasa berlebih pada makanan bayi.',
+    'Buat suasana makan menyenangkan — hindari memaksa makan agar bayi tidak trauma.',
+  ];
+  if (zScore < -2) {
+    tips.unshift('Tambah porsi sedikit demi sedikit dan perbanyak makanan tinggi kalori seperti minyak zaitun, alpukat, dan telur.');
+    tips.unshift('Timbang berat badan si kecil setiap 2 minggu dan catat perkembangannya.');
+  }
+  if (usia >= 12) {
+    tips.push('Libatkan si kecil di waktu makan keluarga — ini membantu perkembangan kebiasaan makan yang baik.');
+  }
+  return tips.slice(0, 5);
+}
+
+// ─── MAIN FUNCTION ─────────────────────────────────────────────────────────
+function hitung() {
+  const nama  = document.getElementById('namaInput').value.trim();
+  const jenis = document.getElementById('jenisInput').value;
+  const usia  = parseInt(document.getElementById('usiaInput').value);
+  const bb    = parseFloat(document.getElementById('bbInput').value);
+  const err   = document.getElementById('errMsg');
+
+  err.style.display = 'none';
+
+  if (!nama)             { showErr('Masukkan nama bayi dulu ya, Bunda 😊'); return; }
+  if (!jenis)            { showErr('Pilih jenis kelamin bayi.'); return; }
+  if (isNaN(usia) || usia < 6 || usia > 23) { showErr('Usia bayi harus antara 6 – 23 bulan.'); return; }
+  if (isNaN(bb) || bb < 3 || bb > 20)       { showErr('Berat badan tidak valid (3 – 20 kg).'); return; }
+
+  const zScore = calcZScore(bb, usia, jenis);
+  if (zScore === null) { showErr('Data tidak ditemukan untuk usia tersebut.'); return; }
+
+  // Determine status
+  let status, statusLabel, badgeClass, statusColor;
+  if (zScore < -3) {
+    status = 'severely'; statusLabel = 'Sangat Kurang'; badgeClass = 'badge-red'; statusColor = '#E05555';
+  } else if (zScore < -2) {
+    status = 'underweight'; statusLabel = 'Berat Badan Kurang'; badgeClass = 'badge-yellow'; statusColor = '#C48A00';
+  } else {
+    status = 'normal'; statusLabel = 'Berat Badan Normal'; badgeClass = 'badge-green'; statusColor = '#2E7D51';
+  }
+
+  // Gauge
+  drawGauge(zScore);
+  document.getElementById('gaugeScore').textContent = zScore.toFixed(2) + ' SD';
+  document.getElementById('gaugeScore').style.color = statusColor;
+  document.getElementById('gaugeStatus').textContent = statusLabel;
+  document.getElementById('gaugeStatus').style.color = statusColor;
+  document.getElementById('statusBadge').innerHTML = `
+    <div class="status-badge ${badgeClass}">
+      ${status === 'severely' ? '⚠️' : status === 'underweight' ? '⚡' : '✅'} ${statusLabel}
+    </div>`;
+
+  // Alert
+  const alertBox = document.getElementById('alertBox');
+  if (status === 'severely') {
+    alertBox.innerHTML = `<div class="alert-box">
+      <strong>⚠️ Perlu Perhatian Segera</strong>
+      Berat badan ${nama} tergolong sangat kurang. Bunda disarankan segera membawa si kecil ke Puskesmas atau Dokter Anak untuk penanganan lebih lanjut.
+    </div>`;
+  } else { alertBox.innerHTML = ''; }
+
+  // Info chips
+  const jenisLabel = jenis === 'L' ? '👦 Laki-laki' : '👧 Perempuan';
+  document.getElementById('infoChips').innerHTML = `
+    <div class="chip">${jenisLabel}</div>
+    <div class="chip">📅 ${usia} bulan</div>
+    <div class="chip">⚖️ ${bb} kg</div>
+    <div class="chip teal">👶 ${nama}</div>`;
+
+  // MPASI
+  const m = getMpasiData(usia, status);
+  document.getElementById('textureInfo').innerHTML = `
+    <div class="label">Tekstur yang Dianjurkan untuk ${m.group}</div>
+    <div class="value">${m.texture}</div>
+    <div class="desc">${m.textureDesc}</div>
+    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <div class="chip teal">🍽️ ${m.freqMain}</div>
+      <div class="chip teal">🍬 ${m.freqSnack}</div>
+    </div>`;
+
+  // Timeline
+  const grid = document.getElementById('timelineGrid');
+  grid.innerHTML = m.schedule.map(s => `
+    <div class="meal-item ${s.type === 'snack' ? 'snack' : ''}">
+      <div class="meal-icon">${s.icon}</div>
+      <div class="meal-info">
+        <div class="meal-time">${s.label}</div>
+        <div class="meal-desc">${s.desc}</div>
+      </div>
+      <div class="meal-badge">${s.time}</div>
+    </div>`).join('');
+
+  // Tips
+  const tips = getTips(zScore, usia);
+  document.getElementById('tipsList').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+
+  // Show result
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('inputCard').style.display = 'none';
+  setTimeout(() => {
+    document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function showErr(msg) {
+  const err = document.getElementById('errMsg');
+  err.textContent = msg;
+  err.style.display = 'block';
+}
+
+function reset() {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('inputCard').style.display = 'block';
+  // Clear active arcs
+  ['arcRedActive','arcYellowActive','arcGreenActive'].forEach(id => {
+    document.getElementById(id).style.opacity = 0;
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
